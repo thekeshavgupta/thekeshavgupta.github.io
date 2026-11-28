@@ -115,7 +115,7 @@ function Hero() {
                         </div>
 
                         <p className="profile-credentials">
-                            Ex-Microsoft · Ex-Amazon · M.S. AI, UT Austin
+                            Ex-Microsoft · Ex-Amazon · MS in AI (UT Austin)
                         </p>
 
                         <div className="hero-stats-row">
@@ -129,7 +129,7 @@ function Hero() {
                             </div>
                             <div className="hero-stat-item">
                                 <span className="stat-value">3.63</span>
-                                <span className="stat-name">UT Austin GPA</span>
+                                <span className="stat-name">MSAI GPA</span>
                             </div>
                         </div>
                     </div>
