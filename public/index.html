@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#090b10" />
+  <meta name="theme-color" content="#f7f7f5" />
   <meta name="description" content="Keshav Gupta — Software Engineer with 6 years experience building scalable microservices, distributed systems, and AI/ML architectures. Ex-Microsoft, Ex-Amazon. M.S. AI UT Austin." />
   <meta name="keywords" content="Keshav Gupta, Software Engineer, Microsoft, Amazon, UT Austin, Distributed Systems, PyTorch, Artificial Intelligence, Machine Learning" />
   <meta name="author" content="Keshav Gupta" />
@@ -18,12 +18,10 @@
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem('kg_theme');
-        var theme = savedTheme === 'light' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme', 'light');
         var metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) {
-          metaTheme.setAttribute('content', theme === 'dark' ? '#090b10' : '#f8fafc');
+          metaTheme.setAttribute('content', '#f7f7f5');
         }
       } catch (e) {}
     })();
@@ -38,11 +36,11 @@
     gtag('config', 'G-8SNQF0R2XM');
   </script>
 
-  <!-- Preconnect and Google Fonts: Plus Jakarta Sans, Outfit, Roboto Mono -->
+  <!-- Preconnect and Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
   <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg?v=2" />

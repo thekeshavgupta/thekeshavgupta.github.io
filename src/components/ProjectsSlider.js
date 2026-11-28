@@ -6,44 +6,40 @@ import {
     FaChevronLeft,
     FaChevronRight,
     FaTimes,
-    FaImage,
-    FaExpand
+    FaImage
 } from 'react-icons/fa';
 
 const PROJECTS = [
     {
         id: 'iris',
+        shortName: 'IRIS',
         badge: 'Semantic Search & NLP',
-        badgeClass: 'chip-blue',
         title: 'IRIS: Intent Reactive Intelligent Search',
-        tech: 'Python, Natural Language Processing, Machine Learning',
-        description: 'Built IRIS, an intent-aware search system on the Google Natural Questions dataset using fine-grained intent modeling and contrastive triplet construction. Benchmarked retrieval baselines (BM25, BERT-CLS, Sentence-BERT) using MRR and NDCG, and designed a multi-encoder ranking architecture with intent–document alignment for stronger relevance modeling.',
+        description:
+            'Intent-aware search system on the Google Natural Questions dataset using fine-grained intent modeling and contrastive triplet construction. Benchmarked BM25, BERT-CLS, and Sentence-BERT via MRR and NDCG, and designed a multi-encoder ranking architecture with intent-document alignment.',
         tags: [
             'Python',
             'Natural Language Processing',
-            'Machine Learning',
-            'Google Natural Questions',
             'Contrastive Triplets',
-            'BM25 / BERT-CLS / Sentence-BERT',
-            'MRR & NDCG Multi-Encoder'
+            'BM25 / BERT-CLS / SBERT',
+            'MRR & NDCG'
         ],
         github: null,
         artifacts: []
     },
     {
         id: 'vibe',
-        badge: 'Representation Learning & Debiasing',
-        badgeClass: 'chip-red',
+        shortName: 'VIBE',
+        badge: 'Representation Learning',
         title: 'VIBE: Variational Information Bottleneck for Embedding',
-        tech: 'Python, Principal Component Analysis',
-        description: 'Developed VIBE to reduce bias in text embeddings while preserving task-relevant information for downstream use. Applied adversarial learning and dimensionality reduction techniques to learn fairer representations for gender debiasing.',
+        description:
+            'Reduces bias in text embeddings while preserving task-relevant signal. Combined adversarial learning and dimensionality reduction to learn fairer representations for gender debiasing.',
         tags: [
             'Python',
             'PyTorch',
-            'Principal Component Analysis',
+            'PCA',
             'Adversarial Learning',
-            'Variational Information Bottleneck',
-            'Fair NLP / Debiasing'
+            'Information Bottleneck'
         ],
         github: 'https://github.com/thekeshavgupta/VIBE',
         artifacts: [
@@ -53,39 +49,23 @@ const PROJECTS = [
     },
     {
         id: 'kisanmate',
+        shortName: 'KisanMate',
         badge: 'AgriTech AI Mobile App',
-        badgeClass: 'chip-green',
         title: 'KisanMate — Crop Health & Soil Nutrient Platform',
-        tech: 'Flutter, Python, Deep Learning, Flask, Heroku — Under Prof. Dr. P.S. Rana',
-        description: 'Implemented a CNN based model with approximately 90% accuracy, built a mobile application for crop disease prediction and nutrient guidance to support farmers in improving crop quality. Developed under the mentorship of Prof. Dr. P.S. Rana.',
-        tags: [
-            'Flutter Mobile',
-            'Python',
-            'Deep Learning (CNN ~90% Acc)',
-            'Flask API',
-            'Heroku Cloud',
-            'Computer Vision',
-            'Prof. Dr. P.S. Rana'
-        ],
+        description:
+            'CNN-based crop disease prediction (~90% accuracy) and soil nutrient guidance mobile app built under the mentorship of Prof. Dr. P.S. Rana.',
+        tags: ['Flutter', 'Python', 'CNN (~90% Acc)', 'Flask', 'Heroku'],
         github: null,
         artifacts: []
     },
     {
         id: 'smart-stick',
+        shortName: 'Smart Stick',
         badge: 'Assistive Edge AI & IoT',
-        badgeClass: 'chip-yellow',
         title: 'Aid for Blind Smart Stick — Embedded Vision Navigation',
-        tech: 'Python, Deep Learning, YOLO, OpenCV, Raspberry Pi — Under Prof. Dr. Rajesh Mehta',
-        description: 'Developed a smart stick to assist visually impaired users with navigation using a machine learning-based obstacle detection system achieving an accuracy of approximately 85%. Powered by YOLO, OpenCV, and Raspberry Pi. Developed under the mentorship of Prof. Dr. Rajesh Mehta.',
-        tags: [
-            'Raspberry Pi',
-            'Python',
-            'Deep Learning (~85% Acc)',
-            'YOLO Object Detection',
-            'OpenCV',
-            'Edge AI Hardware',
-            'Prof. Dr. Rajesh Mehta'
-        ],
+        description:
+            'Obstacle detection smart stick (~85% accuracy) assisting visually impaired navigation on Raspberry Pi using YOLO and OpenCV, mentored by Prof. Dr. Rajesh Mehta.',
+        tags: ['Raspberry Pi', 'Python', 'YOLO', 'OpenCV', 'Edge AI'],
         github: null,
         artifacts: []
     }
@@ -105,15 +85,8 @@ function ProjectsSlider() {
         setCurrentIdx(index);
     };
 
-    const handlePrev = () => {
-        const next = Math.max(currentIdx - 1, 0);
-        scrollToProject(next);
-    };
-
-    const handleNext = () => {
-        const next = Math.min(currentIdx + 1, PROJECTS.length - 1);
-        scrollToProject(next);
-    };
+    const handlePrev = () => scrollToProject(Math.max(currentIdx - 1, 0));
+    const handleNext = () => scrollToProject(Math.min(currentIdx + 1, PROJECTS.length - 1));
 
     useEffect(() => {
         const handleKeyDown = (e) => {
@@ -127,7 +100,6 @@ function ProjectsSlider() {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [lightboxImage]);
 
-    // Synchronize currentIdx when user swipes or scrolls the track horizontally
     useEffect(() => {
         const track = trackRef.current;
         if (!track) return;
@@ -136,13 +108,18 @@ function ProjectsSlider() {
         const handleScroll = () => {
             if (timeoutId) clearTimeout(timeoutId);
             timeoutId = setTimeout(() => {
-                const scrollLeft = track.scrollLeft;
-                const cardWidth = track.clientWidth;
-                if (!cardWidth) return;
-                const index = Math.round(scrollLeft / cardWidth);
-                if (index >= 0 && index < PROJECTS.length) {
-                    setCurrentIdx(index);
-                }
+                const trackCenter = track.scrollLeft + track.clientWidth / 2;
+                let closestIdx = 0;
+                let minDist = Infinity;
+                Array.from(track.children).forEach((child, idx) => {
+                    const childCenter = child.offsetLeft + child.offsetWidth / 2;
+                    const dist = Math.abs(trackCenter - childCenter);
+                    if (dist < minDist) {
+                        minDist = dist;
+                        closestIdx = idx;
+                    }
+                });
+                setCurrentIdx(closestIdx);
             }, 50);
         };
 
@@ -153,87 +130,107 @@ function ProjectsSlider() {
         };
     }, []);
 
+    const handleSliderKeyDown = (e) => {
+        if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            handlePrev();
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            handleNext();
+        }
+    };
+
     return (
-        <section id="projects" className="projects-section">
+        <section id="projects" className="projects-section section-divider">
             <div className="section-wrapper">
                 <div className="section-head">
-                    <span className="section-badge">Open Source & Applied Systems</span>
-                    <h2 className="section-title">
-                        Featured <span className="google-gradient-text">Projects</span>
-                    </h2>
+                    <span className="section-index">05 / Projects</span>
+                    <h2 className="section-title">Selected Projects</h2>
                     <p className="section-desc">
-                        Applied AI platforms, edge computer vision hardware, and open-source machine learning frameworks built with modern engineering practices.
+                        Applied machine learning systems, NLP retrieval architectures, and edge computer vision hardware.
                     </p>
                 </div>
 
-                <div className="projects-slider-container">
-                    {/* Horizontal Track of Consistent Sized Cards */}
+                <div
+                    className="projects-slider-container"
+                    tabIndex={0}
+                    onKeyDown={handleSliderKeyDown}
+                    aria-label="Projects carousel, use left and right arrow keys to navigate"
+                >
+                    <div className="projects-quick-tabs" role="tablist" aria-label="Select project">
+                        {PROJECTS.map((proj, idx) => (
+                            <button
+                                key={proj.id}
+                                type="button"
+                                role="tab"
+                                aria-selected={idx === currentIdx}
+                                className={`project-quick-tab ${idx === currentIdx ? 'active' : ''}`}
+                                onClick={() => scrollToProject(idx)}
+                            >
+                                {proj.shortName}
+                            </button>
+                        ))}
+                    </div>
+
                     <div className="projects-slider-track" ref={trackRef}>
                         {PROJECTS.map((proj) => (
-                            <div key={proj.id} className="project-slide-card">
-                                {/* Top Category Badge */}
+                            <article key={proj.id} className="project-slide-card">
                                 <div className="project-card-toprow">
-                                    <span className={`interactive-chip ${proj.badgeClass}`}>
-                                        {proj.badge}
-                                    </span>
+                                    <span className="tag-item tag-item-accent">{proj.badge}</span>
                                 </div>
 
                                 <h3 className="project-card-title">{proj.title}</h3>
-
                                 <p className="project-card-desc">{proj.description}</p>
 
                                 <div className="project-tags-wrap">
                                     {proj.tags.map((tag, i) => (
-                                        <span key={i} className="interactive-chip">{tag}</span>
+                                        <span key={i} className="tag-item">
+                                            {tag}
+                                        </span>
                                     ))}
                                 </div>
 
-                                {/* Bottom Row: Actions & Artifact Viewing Chips */}
-                                <div className="project-action-row">
-                                    {proj.github && (
-                                        <a
-                                            href={proj.github}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="btn-primary"
-                                        >
-                                            <FaGithub size={15} />
-                                            <span>View on GitHub</span>
-                                            <FaExternalLinkAlt size={11} />
-                                        </a>
-                                    )}
+                                {(proj.github || (proj.artifacts && proj.artifacts.length > 0)) && (
+                                    <div className="project-action-row">
+                                        {proj.github && (
+                                            <a
+                                                href={proj.github}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="btn-primary"
+                                            >
+                                                <FaGithub size={14} />
+                                                <span>View on GitHub</span>
+                                                <FaExternalLinkAlt size={10} />
+                                            </a>
+                                        )}
 
-                                    {/* Interactive Artifact Chips — Click to View in Lightbox */}
-                                    {proj.artifacts && proj.artifacts.length > 0 && (
-                                        <div className="project-artifacts-chips">
-                                            {proj.artifacts.map((art, aIdx) => (
-                                                <button
-                                                    key={aIdx}
-                                                    type="button"
-                                                    className="project-artifact-chip"
-                                                    onClick={() => setLightboxImage(art)}
-                                                    title={`Click to view ${art.title}`}
-                                                >
-                                                    <FaImage size={13} className="art-chip-icon" />
-                                                    <span>{art.label}</span>
-                                                    <FaExpand size={10} className="art-chip-expand" />
-                                                </button>
-                                            ))}
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
+                                        {proj.artifacts && proj.artifacts.length > 0 && (
+                                            <div className="project-artifacts-chips">
+                                                {proj.artifacts.map((art, aIdx) => (
+                                                    <button
+                                                        key={aIdx}
+                                                        type="button"
+                                                        className="btn-outline project-artifact-btn"
+                                                        onClick={() => setLightboxImage(art)}
+                                                    >
+                                                        <FaImage size={13} />
+                                                        <span>{art.label}</span>
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </article>
                         ))}
                     </div>
 
-                    {/* Bottom Navigation Controls: Project 1 of X and Slider Icons */}
                     <div className="projects-bottom-controls">
-                        {/* Project 1 of X Counter */}
-                        <div className="projects-count-indicator">
-                            Project <span className="count-current">{currentIdx + 1}</span> of <span className="count-total">{PROJECTS.length}</span>
-                        </div>
+                        <span className="projects-count-indicator">
+                            0{currentIdx + 1} / 0{PROJECTS.length}
+                        </span>
 
-                        {/* Slider Icons & Pagination */}
                         <div className="projects-slider-nav">
                             <button
                                 type="button"
@@ -242,7 +239,7 @@ function ProjectsSlider() {
                                 disabled={currentIdx === 0}
                                 aria-label="Previous project"
                             >
-                                <FaChevronLeft size={15} />
+                                <FaChevronLeft size={13} />
                             </button>
 
                             <div className="projects-pagination" role="tablist">
@@ -266,14 +263,13 @@ function ProjectsSlider() {
                                 disabled={currentIdx === PROJECTS.length - 1}
                                 aria-label="Next project"
                             >
-                                <FaChevronRight size={15} />
+                                <FaChevronRight size={13} />
                             </button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            {/* Lightbox Modal for Artifacts */}
             {lightboxImage && (
                 <div className="diagram-modal-overlay" onClick={() => setLightboxImage(null)}>
                     <div className="diagram-modal-card" onClick={(e) => e.stopPropagation()}>
@@ -285,7 +281,7 @@ function ProjectsSlider() {
                                 onClick={() => setLightboxImage(null)}
                                 aria-label="Close modal"
                             >
-                                <FaTimes size={18} />
+                                <FaTimes size={15} />
                             </button>
                         </div>
                         <div className="diagram-modal-body">

@@ -1,28 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import './App.css';
 import Container from './components/container';
 
 function App() {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('kg_theme') || 'dark';
-  });
-
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('kg_theme', theme);
+    document.documentElement.setAttribute('data-theme', 'light');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#090b10' : '#f8fafc');
+      metaTheme.setAttribute('content', '#f7f7f5');
     }
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
-  };
+  }, []);
 
   return (
     <div className="App">
-      <Container theme={theme} toggleTheme={toggleTheme} />
+      <Container />
     </div>
   );
 }

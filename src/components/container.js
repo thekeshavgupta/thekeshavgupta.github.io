@@ -5,12 +5,13 @@ import SkillsBento from './SkillsBento';
 import EducationShowcase from './EducationShowcase';
 import ResearchTimeline from './ResearchTimeline';
 import ProjectsSlider from './ProjectsSlider';
-import Footer from './Footer';
+import CloudflareTools from './CloudflareTools';
+import Footer from './footer';
 
-function Container({ theme, toggleTheme }) {
+function Container() {
     return (
         <div className="portfolio-app-root">
-            <Navbar theme={theme} toggleTheme={toggleTheme} />
+            <Navbar />
             <main>
                 <Hero />
                 <ExperienceTimeline />
@@ -18,6 +19,7 @@ function Container({ theme, toggleTheme }) {
                 <EducationShowcase />
                 <ResearchTimeline />
                 <ProjectsSlider />
+                <CloudflareTools />
             </main>
             <Footer />
         </div>

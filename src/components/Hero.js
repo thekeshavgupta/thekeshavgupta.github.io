@@ -1,66 +1,80 @@
+import { useState } from 'react';
 import './Hero.css';
 import {
     FaEnvelope,
     FaGithub,
     FaLinkedin,
-    FaMicrosoft,
-    FaAws,
     FaArrowRight,
     FaMapMarkerAlt,
-    FaGraduationCap
+    FaCopy,
+    FaCheck
 } from 'react-icons/fa';
 
+const EMAIL = 'guptakeshav2509@gmail.com';
+
 function Hero() {
+    const [emailCopied, setEmailCopied] = useState(false);
+
+    const handleCopyEmail = () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).catch(() => {});
+        }
+        setEmailCopied(true);
+        setTimeout(() => setEmailCopied(false), 1800);
+    };
+
     return (
         <section id="hero" className="hero-section">
-            {/* Atmospheric Ambient Glows */}
-            <div className="hero-ambient-glow hero-glow-1" aria-hidden="true" />
-            <div className="hero-ambient-glow hero-glow-2" aria-hidden="true" />
-
             <div className="hero-container">
 
-                {/* Left Column: Developer Info & Headline */}
+                {/* Left Column */}
                 <div className="hero-left">
-                    <div className="hero-status-pill">
-                        <span className="status-beacon-dot" />
-                        <span>Available for Senior SWE & AI Roles</span>
+                    <div className="hero-status-line">
+                        <span className="status-beacon-dot" aria-hidden="true" />
+                        <span>Available for Senior SWE &amp; AI Roles</span>
                     </div>
 
                     <h1 className="hero-headline">
-                        Architecting <span className="google-gradient-text">intelligent</span>, high-scale <span className="google-gradient-text">distributed</span> systems.
+                        Architecting high-scale distributed systems &amp; applied AI.
                     </h1>
 
                     <p className="hero-bio">
-                        Software Engineer with <strong>6 years of experience</strong> engineering scalable cloud microservices, high-throughput distributed pipelines, and AI search platforms at <strong>Microsoft</strong> and <strong>Amazon</strong>. Master's in Artificial Intelligence from <strong>UT Austin</strong>.
+                        Software Engineer with <strong>6 years of experience</strong> building cloud microservices, high-throughput data pipelines, and search ranking platforms at <strong>Microsoft</strong> and <strong>Amazon</strong>. M.S. in Artificial Intelligence from <strong>UT Austin</strong>.
                     </p>
 
-                    {/* Highlight Badges */}
-                    <div className="hero-chips-wrap">
-                        <span className="interactive-chip chip-blue">
-                            <FaMicrosoft size={13} /> Ex-Microsoft (Azure & Bing)
-                        </span>
-                        <span className="interactive-chip chip-yellow">
-                            <FaAws size={14} /> Ex-Amazon
-                        </span>
+                    <div className="hero-meta-row">
+                        <span className="tag-item">Ex-Microsoft (Azure &amp; Bing)</span>
+                        <span className="tag-item">Ex-Amazon (Just Walk Out)</span>
                     </div>
 
-                    {/* Highly Responsive Action Buttons */}
                     <div className="hero-actions-row">
-                        <a href="mailto:guptakeshav2509@gmail.com" className="btn-primary hero-btn-main">
-                            <FaEnvelope size={15} />
-                            <span>Email</span>
-                            <FaArrowRight size={12} className="btn-arrow-icon" />
-                        </a>
+                        <div className="hero-primary-group">
+                            <a href={`mailto:${EMAIL}`} className="btn-primary hero-btn-main">
+                                <FaEnvelope size={14} />
+                                <span>Email me</span>
+                                <FaArrowRight size={11} className="btn-arrow-icon" />
+                            </a>
+
+                            <button
+                                type="button"
+                                className={`btn-outline hero-copy-btn ${emailCopied ? 'copied' : ''}`}
+                                onClick={handleCopyEmail}
+                                aria-label="Copy email address"
+                                title={emailCopied ? 'Copied email address' : `Copy ${EMAIL}`}
+                            >
+                                {emailCopied ? <FaCheck size={13} /> : <FaCopy size={13} />}
+                                <span>{emailCopied ? 'Copied' : 'Copy email'}</span>
+                            </button>
+                        </div>
 
                         <div className="hero-secondary-btns">
                             <a
                                 href="https://github.com/thekeshavgupta"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="btn-outline hero-btn-social hero-btn-github"
-                                title="View Keshav's GitHub Repositories"
+                                className="btn-outline hero-btn-social"
                             >
-                                <FaGithub size={16} />
+                                <FaGithub size={15} />
                                 <span>GitHub</span>
                             </a>
 
@@ -68,35 +82,19 @@ function Hero() {
                                 href="https://www.linkedin.com/in/kgupta786"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="btn-outline hero-btn-social hero-btn-linkedin"
-                                title="Connect with Keshav on LinkedIn"
+                                className="btn-outline hero-btn-social"
                             >
-                                <FaLinkedin size={16} className="linkedin-brand-icon" />
+                                <FaLinkedin size={15} />
                                 <span>LinkedIn</span>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                {/* Right Column: Redesigned Developer Showcase Card */}
+                {/* Right Column: Profile Card */}
                 <div className="hero-right">
                     <div className="hero-profile-card">
-                        {/* Top Card Bar with Verified Status & Location */}
-                        <div className="profile-card-topbar">
-                            <span className="profile-badge-pill">
-                                <span className="profile-pulse-dot" />
-                                <span>Software Engineer 2</span>
-                            </span>
-                            <span className="profile-location-tag">
-                                <FaMapMarkerAlt size={11} />
-                                <span>INDIA</span>
-                            </span>
-                        </div>
-
-                        {/* Modern Circular Portrait Showcase with Moving Ambient Glow */}
-                        <div className="hero-avatar-showcase">
-                            <div className="avatar-ambient-glow" aria-hidden="true" />
-                            <div className="avatar-multi-glow" aria-hidden="true" />
+                        <div className="profile-identity-row">
                             <div className="avatar-frame">
                                 <img
                                     className="hero-avatar-img"
@@ -105,38 +103,33 @@ function Hero() {
                                     loading="eager"
                                 />
                             </div>
+
+                            <div className="profile-identity-text">
+                                <h2 className="profile-name">Keshav Gupta</h2>
+                                <p className="profile-role">Software Engineer 2</p>
+                                <p className="profile-location">
+                                    <FaMapMarkerAlt size={11} aria-hidden="true" />
+                                    <span>India</span>
+                                </p>
+                            </div>
                         </div>
 
-                        {/* Profile Info */}
-                        <div className="profile-card-body">
-                            <div className="profile-name-group">
-                                <h2 className="profile-name">Keshav Gupta</h2>
-                                {/* <span className="profile-role-sub">Distributed Systems & AI Engineer</span> */}
-                            </div>
+                        <p className="profile-credentials">
+                            Ex-Microsoft · Ex-Amazon · M.S. AI, UT Austin
+                        </p>
 
-                            {/* Credentials Pill */}
-                            <div className="profile-credentials-pill">
-                                <span>Ex-Microsoft</span>
-                                <span className="cred-dot">•</span>
-                                <span>Ex-Amazon</span>
-                                <span className="cred-dot">•</span>
-                                <span>UT Austin</span>
+                        <div className="hero-stats-row">
+                            <div className="hero-stat-item">
+                                <span className="stat-value">6+</span>
+                                <span className="stat-name">Years Exp</span>
                             </div>
-
-                            {/* Symmetrical Stats Bento */}
-                            <div className="hero-stats-bento">
-                                <div className="hero-stat-card">
-                                    <span className="stat-value stat-blue">6+</span>
-                                    <span className="stat-name">Years Exp</span>
-                                </div>
-                                <div className="hero-stat-card">
-                                    <span className="stat-value stat-green">4</span>
-                                    <span className="stat-name">AI Papers</span>
-                                </div>
-                                <div className="hero-stat-card">
-                                    <span className="stat-value stat-yellow">3.63</span>
-                                    <span className="stat-name">UT Austin        GPA</span>
-                                </div>
+                            <div className="hero-stat-item">
+                                <span className="stat-value">4</span>
+                                <span className="stat-name">AI Papers</span>
+                            </div>
+                            <div className="hero-stat-item">
+                                <span className="stat-value">3.63</span>
+                                <span className="stat-name">UT Austin GPA</span>
                             </div>
                         </div>
                     </div>
