@@ -35,7 +35,7 @@ function Hero() {
                     </div>
 
                     <h1 className="hero-headline">
-                        Architecting high-scale distributed systems &amp; applied AI.
+                        Architecting high-scale <span className="hero-headline-accent">distributed systems &amp; applied AI.</span>
                     </h1>
 
                     <p className="hero-bio">
@@ -91,10 +91,10 @@ function Hero() {
                     </div>
                 </div>
 
-                {/* Right Column: Profile Card */}
+                {/* Right Column: Clean Editorial Profile Card */}
                 <div className="hero-right">
                     <div className="hero-profile-card">
-                        <div className="profile-identity-row">
+                        <div className="profile-header-row">
                             <div className="avatar-frame">
                                 <img
                                     className="hero-avatar-img"
@@ -114,9 +114,16 @@ function Hero() {
                             </div>
                         </div>
 
-                        <p className="profile-credentials">
-                            Ex-Microsoft · Ex-Amazon · MS in AI (UT Austin)
-                        </p>
+                        <div className="profile-facts-list">
+                            <div className="profile-fact-row">
+                                <span className="fact-label">Experience</span>
+                                <span className="fact-value">Microsoft · Amazon</span>
+                            </div>
+                            <div className="profile-fact-row">
+                                <span className="fact-label">Education</span>
+                                <span className="fact-value">MS in AI, UT Austin</span>
+                            </div>
+                        </div>
 
                         <div className="hero-stats-row">
                             <div className="hero-stat-item">
