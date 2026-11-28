@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FOOTER — CLEAN MINIMAL BAR
+   FOOTER — CLEAN 3-COLUMN EDITORIAL BAR
    ========================================================================== */
 
 .footer-wrap {
@@ -24,6 +24,38 @@
   color: var(--text-muted);
 }
 
+.footer-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.footer-author-name {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pixel-heart-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 1px;
+  animation: pixelHeartbeat 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes pixelHeartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.18); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.14); }
+  56% { transform: scale(1); }
+}
+
 .footer-links {
   display: flex;
   align-items: center;
@@ -46,4 +78,12 @@
   color: var(--text-primary);
   border-color: var(--border-strong);
   background: var(--bg-surface-hover);
+}
+
+@media screen and (max-width: 768px) {
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
 }
