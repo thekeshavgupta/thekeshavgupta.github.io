@@ -1,0 +1,33 @@
+# Keshav Gupta — Software Engineer & AI Researcher
+
+> Portfolio website: https://thekeshavgupta.github.io/
+> GitHub: https://github.com/thekeshavgupta
+> LinkedIn: https://www.linkedin.com/in/kgupta786
+> Email: guptakeshav2509@gmail.com
+
+## Overview
+Software Engineer with 6 years of experience architecting scalable cloud microservices, high-throughput distributed pipelines, and AI search platforms at Microsoft and Amazon. M.S. in Artificial Intelligence from The University of Texas at Austin.
+
+## Work Experience
+- **Microsoft** — Software Engineer 2 (Nov 2024 – Aug 2026, Hyderabad, India): AzFC-OpsAI Azure CI/CD optimization (~95.8% deployment time reduction), Azure Quota Platform ($5M projected annual cost savings), Bing Hotels Answers clustering (DBSCAN & K-Means, 95%+ precision/recall), KQL telemetry, and C#/.NET PLTV2 optimization.
+- **Amazon** — Software Development Engineer (Jan 2021 – Nov 2024, Bengaluru, India): Amazon Just Walk Out Ordering & Checkout Kotlin microservices (50%+ SEV2 reduction), ML evaluation portal (AWS Step Functions, CDK, S3), Apache Spark/Scala pipelines on AWS EMR (36M daily records), SNS migration, and Transportation Financial Systems validation safeguards.
+- **Optum Global Solutions** — Software Engineer (Jul 2020 – Jan 2021, Hyderabad, India): Healthcare data engineering with Apache Spark and Hadoop.
+
+## Education
+- **The University of Texas at Austin** — M.S. in Artificial Intelligence (2024 – 2025, GPA 3.63 / 4.00)
+- **Thapar Institute of Engineering and Technology** — B.E. in Computer Engineering (2016 – 2020, CGPA 9.41 / 10.00, First Class)
+
+## Research Publications
+- Gated Recurrent Adaptive Integration Network (GRAIN), 2025 — https://dx.doi.org/10.21203/rs.3.rs-8070545/v1
+- Activation based Isotropic Regularisation (AIR), 2025 — https://dx.doi.org/10.21203/rs.3.rs-8005826/v1
+- A.U.R.A (Adaptive Unified Regularization Approach), 2025 — https://doi.org/10.21203/rs.3.rs-7480833/v1
+- Image watermarking using T.S.V.R and Genetic Algo., Multimedia Tools and Applications (Springer, 2020) — https://dl.acm.org/doi/10.1007/s11042-020-08634-x
+
+## Projects & Tools
+- **Braice** (https://braice.pages.dev): Real-time global natural disaster and hazard telemetry radar aggregating USGS, NASA EONET, and NOAA feeds.
+- **Charli** (https://charli.pages.dev): Client-side Unicode & byte-level text forensics workbench (UTF-8/16 inspection, zero-width & homoglyph detection, LCS visual diffing, SMS/URL/JSON validation).
+- **ChocoPuff** (https://chocopuff.pages.dev): Client-side CSV & multi-sheet Excel (.xlsx) job discovery and ATS routing engine.
+- **IRIS**: Intent Reactive Intelligent Search on Google Natural Questions.
+- **VIBE** (https://github.com/thekeshavgupta/VIBE): Variational Information Bottleneck for Embedding debiasing.
+- **KisanMate**: CNN-based crop disease prediction & soil nutrient mobile app.
+- **Aid for Blind Smart Stick**: Embedded YOLO + OpenCV obstacle detection on Raspberry Pi.
