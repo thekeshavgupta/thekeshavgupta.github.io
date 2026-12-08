@@ -18,9 +18,9 @@ Software Engineer with 6 years of experience architecting scalable cloud microse
 - **Thapar Institute of Engineering and Technology** — B.E. in Computer Engineering (2016 – 2020, CGPA 9.41 / 10.00, First Class)
 
 ## Research Publications
+- BALM: Belief with Averaged Layer Mixing, 2026 — Submitted to Neurocomputing (Elsevier, under review)
 - Gated Recurrent Adaptive Integration Network (GRAIN), 2025 — https://dx.doi.org/10.21203/rs.3.rs-8070545/v1
 - Activation based Isotropic Regularisation (AIR), 2025 — https://dx.doi.org/10.21203/rs.3.rs-8005826/v1
-- A.U.R.A (Adaptive Unified Regularization Approach), 2025 — https://doi.org/10.21203/rs.3.rs-7480833/v1
 - Image watermarking using T.S.V.R and Genetic Algo., Multimedia Tools and Applications (Springer, 2020) — https://dl.acm.org/doi/10.1007/s11042-020-08634-x
 
 ## Projects & Tools
