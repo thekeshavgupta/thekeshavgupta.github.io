@@ -3,6 +3,19 @@ import { FaArrowRight } from 'react-icons/fa';
 
 const PAPERS = [
     {
+        id: 'balm',
+        year: '2026',
+        title: 'BALM: Belief with Averaged Layer Mixing',
+        authors: 'Gupta K',
+        venue: 'Neurocomputing · Under Review',
+        area: 'Optimization Theory',
+        tags: ['BALM', 'Belief Variance', 'Layer Mixing'],
+        abstract:
+            'Drop-in 2d-state adaptive optimizer combining constant-β₁ unit-gain Nesterov lookahead with convex intra-layer mixing of belief residuals to bound step-size skew and improve generalization across language, vision, and tabular benchmarks.',
+        doi: null,
+        status: 'Submitted to Neurocomputing (Elsevier)'
+    },
+    {
         id: 'grain',
         year: '2025',
         title: 'Gated Recurrent Adaptive Integration Network',
@@ -25,18 +38,6 @@ const PAPERS = [
         abstract:
             'Smooths activation variance across high-variance subspaces to improve training stability and generalization, paired with an AIR + L2 hybrid evaluated across MLP and CNN benchmarks.',
         doi: 'https://dx.doi.org/10.21203/rs.3.rs-8005826/v1'
-    },
-    {
-        id: 'aura',
-        year: '2025',
-        title: 'A.U.R.A (Adaptive Unified Regularization Approach)',
-        authors: 'Gupta K',
-        venue: 'Research Square Preprint',
-        area: 'Optimization Theory',
-        tags: ['AURA', 'Curvature-Aware', 'Gradient Penalization'],
-        abstract:
-            'Applies dynamic gradient penalization through a curvature-aware update mechanism to improve optimization stability, convergence speed, and hyperparameter robustness.',
-        doi: 'https://doi.org/10.21203/rs.3.rs-7480833/v1'
     },
     {
         id: 'springer',
@@ -87,15 +88,19 @@ function ResearchTimeline() {
                             </div>
 
                             <div className="paper-footer">
-                                <a
-                                    href={paper.doi}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="paper-doi-link"
-                                >
-                                    <span>Read DOI paper</span>
-                                    <FaArrowRight size={11} className="paper-arrow" />
-                                </a>
+                                {paper.doi ? (
+                                    <a
+                                        href={paper.doi}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="paper-doi-link"
+                                    >
+                                        <span>Read DOI paper</span>
+                                        <FaArrowRight size={11} className="paper-arrow" />
+                                    </a>
+                                ) : (
+                                    <span className="paper-status-label">{paper.status}</span>
+                                )}
                             </div>
                         </article>
                     ))}

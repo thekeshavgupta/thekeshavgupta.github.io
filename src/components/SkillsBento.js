@@ -46,7 +46,7 @@ const PILLARS = [
             'Contrastive Learning (IRIS)',
             'Information Bottleneck (VIBE)',
             'Computer Vision (YOLO & OpenCV)',
-            'Optimization Theory (AURA)',
+            'Optimization Theory (BALM)',
             'Adaptive Regularization (AIR)'
         ]
     },

@@ -106,3 +106,13 @@
 .paper-doi-link:hover .paper-arrow {
   transform: translateX(3px);
 }
+
+.paper-status-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
