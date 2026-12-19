@@ -7,10 +7,12 @@ import ResearchTimeline from './ResearchTimeline';
 import ProjectsSlider from './ProjectsSlider';
 import CloudflareTools from './CloudflareTools';
 import Footer from './footer';
+import Snowfall from './Snowfall';
 
 function Container() {
     return (
         <div className="portfolio-app-root">
+            <Snowfall />
             <Navbar />
             <main>
                 <Hero />
